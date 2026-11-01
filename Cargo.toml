@@ -5,6 +5,7 @@ members = ["crates/*"]
 [workspace.dependencies]
 # local crates
 boba-analyzer = { path = "crates/boba-analyzer" }
+boba-ast = { path = "crates/boba-ast" }
 boba-lexer = { path = "crates/boba-lexer" }
 boba-token = { path = "crates/boba-token" }
 

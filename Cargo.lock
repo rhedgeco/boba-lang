@@ -61,6 +61,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "boba-ast"
+version = "0.1.0"
+dependencies = [
+ "boba-token",
+]
+
+[[package]]
 name = "boba-lexer"
 version = "0.1.0"
 dependencies = [
