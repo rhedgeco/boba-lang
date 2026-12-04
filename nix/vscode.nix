@@ -7,7 +7,7 @@
 let
   vscode = config.vscode;
   json = pkgs.formats.json { };
-  override_path = ../.vscode/overrides.json;
+  override_path = "${config.devenv.root}/.vscode/overrides.json";
   overrides =
     if builtins.pathExists override_path then
       builtins.fromJSON (builtins.readFile override_path)

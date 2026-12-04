@@ -7,7 +7,7 @@
 let
   zed = config.zed;
   json = pkgs.formats.json { };
-  override_path = ../.zed/overrides.json;
+  override_path = "${config.devenv.root}/.zed/overrides.json";
   overrides =
     if builtins.pathExists override_path then
       builtins.fromJSON (builtins.readFile override_path)
