@@ -24,19 +24,13 @@ in
     };
   };
 
-  # generate the zed settings file
-  # we recursively merge the overrides so a user override the generated settings
-  config.files.".zed/settings.json".json = lib.recursiveUpdate zed.settings overrides;
+  config = {
+    # generate the zed settings file
+    # we recursively merge the overrides so a user can override the generated settings
+    files.".zed/settings.json".json = lib.recursiveUpdate zed.settings overrides;
 
-  # create an empty overrides file if one doesn't exist
-  # it's gitignored, and anything set in it wins over the generated settings
-  config.tasks."zed:overrides" = {
-    description = "Create .zed/overrides.json if it doesn't exist";
-    status = ''test -e "$DEVENV_ROOT/.zed/overrides.json"'';
-    exec = ''
-      mkdir -p "$DEVENV_ROOT/.zed"
-      echo '{}' > "$DEVENV_ROOT/.zed/overrides.json"
-    '';
-    before = [ "devenv:enterShell" ];
+    # create an empty overrides settings file if one doesn't exist
+    files.".zed/overrides.json".copyMode = "seed";
+    files.".zed/overrides.json".json = { };
   };
 }

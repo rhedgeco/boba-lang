@@ -29,24 +29,18 @@ in
     };
   };
 
-  # generate the vscode settings file
-  # we recursively merge the overrides so a user override the generated settings
-  config.files.".vscode/settings.json".json = lib.recursiveUpdate vscode.settings overrides;
+  config = {
+    # generate the vscode settings file
+    # we recursively merge the overrides so a user can override the generated settings
+    files.".vscode/settings.json".json = lib.recursiveUpdate vscode.settings overrides;
 
-  # generate the recommended extensions file so vscode prompts to install them
-  config.files.".vscode/extensions.json".json = {
-    recommendations = lib.unique vscode.extensions;
-  };
+    # generate the recommended extensions file so vscode prompts to install them
+    files.".vscode/extensions.json".json = {
+      recommendations = lib.unique vscode.extensions;
+    };
 
-  # create an empty overrides file if one doesn't exist
-  # it's gitignored, and anything set in it wins over the generated settings
-  config.tasks."vscode:overrides" = {
-    description = "Create .vscode/overrides.json if it doesn't exist";
-    status = ''test -e "$DEVENV_ROOT/.vscode/overrides.json"'';
-    exec = ''
-      mkdir -p "$DEVENV_ROOT/.vscode"
-      echo '{}' > "$DEVENV_ROOT/.vscode/overrides.json"
-    '';
-    before = [ "devenv:enterShell" ];
+    # create an empty overrides settings file if one doesn't exist
+    files.".vscode/overrides.json".copyMode = "seed";
+    files.".vscode/overrides.json".json = { };
   };
 }
